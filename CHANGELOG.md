@@ -18,7 +18,7 @@ one of its custom properties reads "Migration from v0.1.x".
 -   Design tokens in `config/theme.yaml` under `tokens:` (`color.bg`, `color.text`, `color.muted`, `color.accent`, `color.surface`, `color.border`, `font.body`, `size.measure`, `size.space`), written by the new `partials/tokens.pug` as `--theme-<group>-<name>` custom properties in one inline `<style>`.
 -   `partials/helpers.pug` with the contract functions `pageLang(page)` and `homeHref(lang)` and the internal `neraTheme` object.
 -   Seams `partials/nav-main.pug` (inside `nav.site-header__nav`) and `partials/footer-extra.pug` (inside the footer, before the copyright line).
--   Layout blocks `head`, `header`, `footer` and `scripts`; a skip link to `main#main`; `site-footer__copy` with the copyright line.
+-   Layout blocks `head`, `header`, `footer` and `scripts`; a skip link to `main#main`.
 -   Tests: a fixture site in English and German built with the shared theme suites of `@nera-static/test-utils` and a strict clean build; `npm run lint` runs `nera-stan`.
 
 ### Changed
@@ -29,11 +29,15 @@ one of its custom properties reads "Migration from v0.1.x".
 -   **BREAKING**: page types fill the layout's `main` block (was `content`); the main element is `main#main.site-main` (was `main.content`).
 -   **BREAKING**: the header no longer lists `app.navigation`; the main navigation goes into the `nav-main` seam. The brand link goes to the home page of the page's language (was `/`).
 -   **BREAKING**: requires `@nera-static/core` 4.15.0 or later (`nera.generator`, was 4.6.0) and Node.js 22.12.0 or later (`engines`, was 20).
+-   **BREAKING**: the footer's copyright line is `p.site-footer__copy` (was `p.site-footer__text`) and prints the build year: `© <year> <name>` (was `© <name>`).
+-   **BREAKING**: the brand link and the copyright line print `app.name` as it is; the `Nera site` fallback is gone, so a site without `name` in `config/app.yaml` gets an empty brand link and `© <year> ` (as in every official Nera theme).
+-   `nav.site-header__nav` (labelled "Main navigation") is always rendered, empty until the site fills the `nav-main` seam (was rendered only with `app.navigation`).
 -   The `<title>` joins page and site name with ` – ` and names the site once when both are the same; `<html lang>` is the page's trimmed `lang`, else the site's, else `en`.
 -   `CHANGELOG.md` is part of the package.
 
 ### Removed
 
+-   **BREAKING**: the class `site-header__link` (the links of `app.navigation`); the links a site puts into `nav-main` carry its own classes.
 -   **BREAKING**: `assets/js/main.js` and the `script` element that loaded it. The theme ships no JavaScript; a site's own script goes into the `scripts-extra` seam.
 -   The `.page` rule (`margin-inline: auto` did nothing inside the main element) and the `npm run validate` script: the tests build every template and `nera-stan` parses them.
 
@@ -53,6 +57,14 @@ one of its custom properties reads "Migration from v0.1.x".
             accent: '#006400'
         size:
             measure: '48rem'
+    ```
+
+-   A site that styled the old classes in its own CSS renames `.site-footer__text` → `.site-footer__copy` and moves its `.site-header__link` rules to the classes of its own `nav-main` links (or `.site-header__nav a`).
+-   A site without `name` in `config/app.yaml` sets it, since the brand link and the copyright line print it:
+
+    ```yaml
+    # config/app.yaml
+    name: My site
     ```
 
 -   A site that linked or overrode `/css/main.css` uses `/css/theme.css`.
