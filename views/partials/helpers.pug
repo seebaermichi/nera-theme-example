@@ -14,6 +14,12 @@
         return text(page && page.meta && page.meta.lang) || text(app.lang) || 'en'
     }
 
+    // The href of a language's home page, falling back to `/`.
+    function homeHref(lang) {
+        const home = neraTheme.homePage(lang)
+        return home ? home.meta.href : '/'
+    }
+
     const neraTheme = (() => {
         // A token name made of letters, digits, `_` and `-`; a value that is a
         // string or number without a character that could end the rule or the
@@ -37,5 +43,16 @@
             return declarations.length ? `:root { ${declarations.join(' ')} }` : ''
         }
 
-        return { tokenRule }
+        // The rendered `index.html` of a language with the shortest dirname
+        // (ties by href), or null.
+        const homePage = (lang) => {
+            const depth = (page) => String(page.meta.dirname).length
+            const href = (page) => String(page.meta.href)
+            return (Array.isArray(pagesData) ? pagesData : [])
+                .filter((page) => page && page.meta && page.meta.layout && page.meta.filename === 'index.html')
+                .filter((page) => pageLang(page) === lang)
+                .sort((a, b) => depth(a) - depth(b) || (href(a) < href(b) ? -1 : 1))[0] || null
+        }
+
+        return { homePage, tokenRule }
     })()
