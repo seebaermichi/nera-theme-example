@@ -3,9 +3,28 @@
     "version": "0.1.5",
     "description": "Example Nera theme — the minimal reference for building installable, updatable themes.",
     "type": "module",
-    "license": "MIT",
+    "exports": {
+        "./package.json": "./package.json"
+    },
+    "scripts": {
+        "lint": "nera-stan",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "prepare": "husky"
+    },
+    "files": [
+        "views",
+        "assets",
+        "config",
+        "CHANGELOG.md"
+    ],
+    "keywords": [
+        "nera",
+        "nera-theme",
+        "static-site-generator"
+    ],
     "author": "Michael Becker",
-    "homepage": "https://github.com/seebaermichi/nera-theme-example#readme",
+    "license": "MIT",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/seebaermichi/nera-theme-example.git"
@@ -13,29 +32,26 @@
     "bugs": {
         "url": "https://github.com/seebaermichi/nera-theme-example/issues"
     },
-    "keywords": [
-        "nera",
-        "nera-theme",
-        "static-site-generator"
-    ],
-    "files": [
-        "views",
-        "assets",
-        "config"
-    ],
-    "exports": {
-        "./package.json": "./package.json"
-    },
-    "scripts": {
-        "validate": "node scripts/validate.js"
+    "homepage": "https://github.com/seebaermichi/nera-theme-example#readme",
+    "publishConfig": {
+        "access": "public"
     },
     "engines": {
-        "node": ">=20.0.0"
-    },
-    "devDependencies": {
-        "pug": "^3.0.3"
+        "node": ">=22.12.0"
     },
     "nera": {
-        "generator": ">=4.6.0"
+        "generator": ">=4.15.0"
+    },
+    "devDependencies": {
+        "@nera-static/nera": "^1.31.0",
+        "@nera-static/stan": "^1.3.0",
+        "@nera-static/test-utils": "^1.1.0",
+        "husky": "^9.1.7",
+        "vitest": "^5.1.2"
+    },
+    "nera-stan": {
+        "skip": {
+            "structure/readme-outline": "temporary: the README moves to the theme outline in the last commit of this change"
+        }
     }
 }

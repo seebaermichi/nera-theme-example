@@ -1,0 +1,14 @@
+# The fixture site the tests build: the theme from this repo, by path, in
+# English and German.
+lang: en
+name: Fixture
+origin: https://example.org
+robots: index,follow
+theme: ../..
+
+translations:
+    de:
+        Skip to content: Zum Inhalt springen
+        Main navigation: Hauptnavigation
+        Imprint: Impressum
+        Privacy: Datenschutz

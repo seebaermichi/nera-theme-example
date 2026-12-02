@@ -1,0 +1,7 @@
+//- Seam override: the legal links, as a site fills the footer seam, so the
+//- strict clean-build test finds them on every page. The comment below is the
+//- marker the override test looks for.
+// fixture: footer-extra override
+a(href='/imprint.html')= t('Imprint')
+= ' · '
+a(href='/privacy.html')= t('Privacy')

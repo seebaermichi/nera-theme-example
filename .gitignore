@@ -32,3 +32,7 @@ plans/
 /.mcp.json
 /ROADMAP*.md
 /DESIGN-BRIEF.md
+
+# nera-theme-example-specific
+# what a `nera build` of the fixture in place writes (the tests build in a temp copy)
+test/site/public/
