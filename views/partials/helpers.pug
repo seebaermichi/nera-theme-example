@@ -28,8 +28,9 @@
         const UNSAFE_VALUE = /[<>{};]/
         const safeValue = (value) => ['string', 'number'].includes(typeof value) && !UNSAFE_VALUE.test(String(value))
 
-        // config/theme.yaml's tokens as one `:root` rule of --theme-<group>-<name>
-        // properties (`_` written as `-`), or '' when there is none.
+        // config/theme.yaml's tokens as one `:root{…}` rule of --theme-<group>-<name>
+        // properties (`_` written as `-`), without whitespace as in every Nera
+        // theme, or '' when there is none.
         const tokenRule = () => {
             const tokens = (app.theme && app.theme.config && app.theme.config.tokens) || {}
             const declarations = []
@@ -37,10 +38,10 @@
                 if (!SAFE_NAME.test(group) || !values || typeof values !== 'object') continue
                 for (const [name, value] of Object.entries(values)) {
                     if (!SAFE_NAME.test(name) || !safeValue(value)) continue
-                    declarations.push(`--theme-${group}-${name.replace(/_/g, '-')}: ${value};`)
+                    declarations.push(`--theme-${group}-${name.replace(/_/g, '-')}:${value};`)
                 }
             }
-            return declarations.length ? `:root { ${declarations.join(' ')} }` : ''
+            return declarations.length ? `:root{${declarations.join('')}}` : ''
         }
 
         // The rendered `index.html` of a language with the shortest dirname

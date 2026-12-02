@@ -90,7 +90,7 @@ Each token becomes a custom property `--theme-<group>-<name>` in one inline `<st
 | `color.accent` | `--theme-color-accent` | `#0b7a4b` |
 | `color.surface` | `--theme-color-surface` | `#f5f5f5` |
 | `color.border` | `--theme-color-border` | `#e5e5e5` |
-| `font.body` | `--theme-font-body` | `system-ui, sans-serif` |
+| `font.body` | `--theme-font-body` | `system-ui, -apple-system, Segoe UI, Roboto, sans-serif` |
 | `size.measure` | `--theme-size-measure` | `42rem` |
 | `size.space` | `--theme-size-space` | `1rem` |
 
