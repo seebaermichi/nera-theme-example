@@ -1,6 +1,6 @@
 {
     "name": "@nera-static/theme-example",
-    "version": "0.1.5",
+    "version": "0.2.0",
     "description": "Example Nera theme — the minimal reference for building installable, updatable themes.",
     "type": "module",
     "exports": {
@@ -48,10 +48,5 @@
         "@nera-static/test-utils": "^1.1.0",
         "husky": "^9.1.7",
         "vitest": "^5.1.2"
-    },
-    "nera-stan": {
-        "skip": {
-            "structure/readme-outline": "temporary: the README moves to the theme outline in the last commit of this change"
-        }
     }
 }
