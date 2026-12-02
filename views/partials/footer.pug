@@ -1,3 +1,5 @@
+//- The site footer: the footer-extra seam, then the copyright line.
 footer.site-footer
     .site-footer__inner
-        p.site-footer__text= '© ' + (app.name || 'Nera site')
+        include footer-extra.pug
+        p.site-footer__copy © #{new Date().getFullYear()} #{app.name}

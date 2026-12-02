@@ -1,9 +1,7 @@
-//- The default page type: page content wrapped in an <article>. Reference it
-//- from a page's frontmatter with `layout: pages/default.pug`. Override this
-//- file in your site's views/pages/ to restyle every default page at once,
-//- without touching the shared shell in layouts/layout.pug.
+//- The default page type: the page's content in an <article>. A page picks
+//- it with `layout: pages/default.pug`.
 extends ../layouts/layout.pug
 
-block content
+block main
     article.page
         != content

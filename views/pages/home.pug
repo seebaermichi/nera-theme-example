@@ -1,9 +1,8 @@
-//- The home page type: a hero built from the page's frontmatter, then the
-//- content. Reference it with `layout: pages/home.pug`. Uses `meta.title` and
-//- an optional `meta.subtitle`.
+//- The home page type: a hero from the page's `title` and optional
+//- `subtitle`, then the content. A page picks it with `layout: pages/home.pug`.
 extends ../layouts/layout.pug
 
-block content
+block main
     section.hero
         h1.hero__title= meta.title
         if meta.subtitle

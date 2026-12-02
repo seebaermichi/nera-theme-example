@@ -1,0 +1,93 @@
+/*
+ * @nera-static/theme-example: the one stylesheet.
+ *
+ * Every colour, font and size is a --theme-* token from config/theme.yaml, read
+ * with the same default as its fallback. A site changes a token in its own
+ * config/theme.yaml, never in this file, so it keeps receiving the theme's fixes.
+ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--theme-color-bg, #fff);
+    color: var(--theme-color-text, #1a1a1a);
+    font-family: var(--theme-font-body, system-ui, sans-serif);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--theme-color-accent, #0b7a4b);
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    position: static;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--theme-color-border, #e5e5e5);
+    background: var(--theme-color-surface, #f5f5f5);
+}
+
+.site-header__inner,
+.site-footer__inner,
+.site-main {
+    max-width: var(--theme-size-measure, 42rem);
+    margin-inline: auto;
+    padding: var(--theme-size-space, 1rem);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-header__brand {
+    color: var(--theme-color-text, #1a1a1a);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-header__nav {
+    display: flex;
+    gap: var(--theme-size-space, 1rem);
+}
+
+.site-main {
+    padding-block: calc(var(--theme-size-space, 1rem) * 2);
+}
+
+.hero {
+    padding-block: calc(var(--theme-size-space, 1rem) * 2);
+    text-align: center;
+}
+
+.hero__title {
+    margin: 0;
+    color: var(--theme-color-accent, #0b7a4b);
+    font-size: 2.5rem;
+}
+
+.hero__subtitle {
+    margin: 0.5rem 0 0;
+    color: var(--theme-color-muted, #666);
+}
+
+.site-footer {
+    border-top: 1px solid var(--theme-color-border, #e5e5e5);
+    color: var(--theme-color-muted, #666);
+}
+
+.site-footer__copy {
+    margin: 0;
+}
